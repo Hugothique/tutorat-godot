@@ -1,16 +1,47 @@
 ---
-title: 'First post'
-description: 'Lorem ipsum dolor sit amet'
-pubDate: 'Jul 08 2022'
+title: 'Introduction à godot'
+description: 'c cool godot'
+pubDate: 'Jan 10 2026'
 heroImage: '../../assets/blog-placeholder-3.jpg'
 ---
 
-Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Vitae ultricies leo integer malesuada nunc vel risus commodo viverra. Adipiscing enim eu turpis egestas pretium. Euismod elementum nisi quis eleifend quam adipiscing. In hac habitasse platea dictumst vestibulum. Sagittis purus sit amet volutpat. Netus et malesuada fames ac turpis egestas. Eget magna fermentum iaculis eu non diam phasellus vestibulum lorem. Varius sit amet mattis vulputate enim. Habitasse platea dictumst quisque sagittis. Integer quis auctor elit sed vulputate mi. Dictumst quisque sagittis purus sit amet.
+Y a 5 grandes fenêtres dans godot :
+- les objets (qu'on appel nodes) dans la scène
+- la vue de la scène
+- vos fichiers
+- l'inspecteur (les attributs des objets)
 
-Morbi tristique senectus et netus. Id semper risus in hendrerit gravida rutrum quisque non tellus. Habitasse platea dictumst quisque sagittis purus sit amet. Tellus molestie nunc non blandit massa. Cursus vitae congue mauris rhoncus. Accumsan tortor posuere ac ut. Fringilla urna porttitor rhoncus dolor. Elit ullamcorper dignissim cras tincidunt lobortis. In cursus turpis massa tincidunt dui ut ornare lectus. Integer feugiat scelerisque varius morbi enim nunc. Bibendum neque egestas congue quisque egestas diam. Cras ornare arcu dui vivamus arcu felis bibendum. Dignissim suspendisse in est ante in nibh mauris. Sed tempus urna et pharetra pharetra massa massa ultricies mi.
+(screen scene)
 
-Mollis nunc sed id semper risus in. Convallis a cras semper auctor neque. Diam sit amet nisl suscipit. Lacus viverra vitae congue eu consequat ac felis donec. Egestas integer eget aliquet nibh praesent tristique magna sit amet. Eget magna fermentum iaculis eu non diam. In vitae turpis massa sed elementum. Tristique et egestas quis ipsum suspendisse ultrices. Eget lorem dolor sed viverra ipsum. Vel turpis nunc eget lorem dolor sed viverra. Posuere ac ut consequat semper viverra nam. Laoreet suspendisse interdum consectetur libero id faucibus. Diam phasellus vestibulum lorem sed risus ultricies tristique. Rhoncus dolor purus non enim praesent elementum facilisis. Ultrices tincidunt arcu non sodales neque. Tempus egestas sed sed risus pretium quam vulputate. Viverra suspendisse potenti nullam ac tortor vitae purus faucibus ornare. Fringilla urna porttitor rhoncus dolor purus non. Amet dictum sit amet justo donec enim.
+Votre scène est composée de "nodes". Les nodes représente un composant de votre jeu.
+![ma jolie scène](../../assets/introduction/nodes.png)
 
-Mattis ullamcorper velit sed ullamcorper morbi tincidunt. Tortor posuere ac ut consequat semper viverra. Tellus mauris a diam maecenas sed enim ut sem viverra. Venenatis urna cursus eget nunc scelerisque viverra mauris in. Arcu ac tortor dignissim convallis aenean et tortor at. Curabitur gravida arcu ac tortor dignissim convallis aenean et tortor. Egestas tellus rutrum tellus pellentesque eu. Fusce ut placerat orci nulla pellentesque dignissim enim sit amet. Ut enim blandit volutpat maecenas volutpat blandit aliquam etiam. Id donec ultrices tincidunt arcu. Id cursus metus aliquam eleifend mi.
+Il y a une hiéarchie avec des nodes "parents" et des nodes "enfants" qui sont imbriqués dedans.
+Les enfants héritent de la position du parent (ce qui est par exemple pratique pour qu'un sprite suive la position du joueur), et en général on fait en sorte que dans le code seul la node parent peut accéder à ses enfants, et les enfants ne peuvent pas accéder à son parent.
 
-Tempus quam pellentesque nec nam aliquam sem. Risus at ultrices mi tempus imperdiet. Id porta nibh venenatis cras sed felis eget velit. Ipsum a arcu cursus vitae. Facilisis magna etiam tempor orci eu lobortis elementum. Tincidunt dui ut ornare lectus sit. Quisque non tellus orci ac. Blandit libero volutpat sed cras. Nec tincidunt praesent semper feugiat nibh sed pulvinar proin gravida. Egestas integer eget aliquet nibh praesent tristique magna.
+En général la philosophie est qu'elles font quelque chose de précis et qu'elles sont réutilisables.
+Ce sont des briques qu'on peut assembler et qui permettent de créer les objets du jeu.
+Donc par exemple pour créer un personnage jouable, on peut prendre un character body (une node qui gère la physique) et lui donner en enfants une collision shape et un sprite.
+
+Chaques nodes a ses propres attributs, qu'on peut voir dans l'inspecteur :
+(screen inspecteur 2)
+
+c'est bien beau tout ça mais faut coder un jour, ça tombe bien on peut ajouter du script sur les nodes avec un clique droit.
+(screen script)
+
+C'est du gdscript et c'est presque du python (désolé mais le c# sur godot c'est éclaté pour l'instant), ça ressemble à ça :
+(screen gdscript)
+
+C'est le script d'exemple pour le character body.
+C'est quoi tout ça me demandez vous ?
+Je vais pas rentrer dans les détails du code mais expliquer la syntaxe et à quoi servent les fonctions.
+Le script commence par extends pour dire qu'il hérite de la class CharacterBody2D (c'est de la POO et si vous en avez pas fait, ça arrive au 2nd semestre tkt, ça permet de récupérer les fonction de la class CharacterBody2D très très grosso modo)
+
+y a 3 grandes fonctions ici :
+- `ready()` est appelée quand l'objet est créé
+- `_process(delta : float)` est appelée à chaque frame, delta donne le temps entre 2 frames.
+- `_physics_process(delta : float)` est appelée à chaque "tic" du moteur de physique, qui est généralement fixé à 60 fois par secondes. Donc si le jeu tourne à 120 fps, le moteur de physique restera à 60 fps, donc la fonction `_process`sera appelée deux fois plus par secondes... ça peut créer des bug si on fait pas gaffe. (j'ai perdu 2h là dessus ok)
+
+Pour créer une fonction on utilise `func` à la place de `def` en python, et pour définir une variable il faut mettre `var`.
+
+
